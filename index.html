@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoastCraft Roastery — Specialty Coffee &amp; WooCommerce Store</title>
+    <meta
+      name="description"
+      content="RoastCraft Roastery: WordPress, WooCommerce & Elementor business website featuring a Three.js 3D coffee showcase, live bean configurator, brew ratio lab, and tasting bar booking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-row">
+        <a href="#" class="brand-mark">
+          <div class="brand-cup">R</div>
+          <div>
+            <strong style="font-family:var(--font-display);font-size:1.15rem">RoastCraft</strong>
+            <div style="font-size:0.72rem;color:var(--roast)">WordPress · WooCommerce · Elementor 3D</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#shop">Roastery Shop</a>
+          <a href="#brew-lab">Brew Ratio Lab</a>
+          <a href="#tasting-bar">Mumbai Tasting Bar</a>
+          <a href="WP_SETUP_AND_HOSTINGER_GUIDE.md" target="_blank">WP Theme Docs</a>
+        </nav>
+
+        <button type="button" id="openCartBtn" class="btn btn-espresso">
+          Bag (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Elementor-style 3D Hero Section -->
+      <section class="hero-section">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">Small-Batch Indian Estates · Roasted Daily</span>
+            <h1>Slow-roasted craft coffee, poured with warmth.</h1>
+            <p>
+              Explore single-origin harvests from Chikmagalur, Coorg, Araku Valley, and Wayanad.
+              Pick a roast below to watch the 3D crema tone morph live, configure your grind, and brew better mornings.
+            </p>
+
+            <div class="roast-pills" id="heroRoastPills"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a href="#shop" class="btn btn-copper">Shop Fresh Roasts</a>
+              <a href="#tasting-bar" class="btn btn-outline">Book Tasting Flight</a>
+            </div>
+          </div>
+
+          <div class="stage-3d" id="coffee3dHost">
+            <span class="stage-3d-badge">3D Elementor Stage · Drag to rotate mug &amp; beans</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WooCommerce Shop Showcase -->
+      <section id="shop">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">WooCommerce Product Catalog</span>
+            <h2>Fresh Estate Roasts &amp; Brew Gear</h2>
+          </div>
+          <div class="roast-pills" id="catFilterPills" style="margin:0"></div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid"></div>
+      </section>
+
+      <!-- Interactive Brew Ratio Lab + Mumbai Tasting Bar Form -->
+      <section class="dual-panels">
+        <article id="brew-lab" class="panel">
+          <span class="eyebrow">Interactive Tool</span>
+          <h3>Brew Ratio Calculator</h3>
+          <p style="margin:0;color:var(--roast);font-size:0.88rem">
+            Dial in your morning pour by choosing your brewer and coffee weight.
+          </p>
+
+          <label style="font-size:0.82rem;font-weight:600">
+            Brew Method
+            <select id="brewMethod" class="select" style="margin-top:4px">
+              <option value="v60">Hario V60 Pour Over (1:16 · 93°C · 2:45)</option>
+              <option value="aeropress">AeroPress Crisp Cup (1:14 · 91°C · 1:50)</option>
+              <option value="frenchpress">French Press Rich Body (1:15 · 95°C · 4:00)</option>
+              <option value="mokapot">Moka Pot Stovetop (1:9 · 96°C · 3:15)</option>
+            </select>
+          </label>
+
+          <label style="font-size:0.82rem;font-weight:600">
+            Coffee Dose: <strong id="doseVal">18g</strong>
+            <input id="doseSlider" type="range" min="10" max="40" value="18" style="width:100%;margin-top:6px" />
+          </label>
+
+          <div class="calc-readout">
+            <div class="calc-tile">
+              <strong id="waterMl">288 ml</strong>
+              <span>Water Volume</span>
+            </div>
+            <div class="calc-tile">
+              <strong id="brewTemp">93°C</strong>
+              <span>Kettle Temp</span>
+            </div>
+            <div class="calc-tile">
+              <strong id="brewTime">2:45</strong>
+              <span>Total Brew</span>
+            </div>
+          </div>
+        </article>
+
+        <article id="tasting-bar" class="panel">
+          <span class="eyebrow">Bandra West, Mumbai</span>
+          <h3>Book a Weekend Tasting Session</h3>
+          <p style="margin:0;color:var(--roast);font-size:0.88rem">
+            Join our head roaster every Saturday &amp; Sunday for a guided 4-estate cupping flight.
+          </p>
+
+          <form id="bookingForm" style="display:flex;flex-direction:column;gap:10px">
+            <input id="bookName" class="input" type="text" placeholder="Your name (e.g. Avinash Sahani)" required />
+            <input id="bookEmail" class="input" type="email" placeholder="Email address" required />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <input id="bookDate" class="input" type="date" required />
+              <select id="bookGuests" class="select">
+                <option value="1 Guest">1 Guest (₹350)</option>
+                <option value="2 Guests" selected>2 Guests (₹650)</option>
+                <option value="4 Guests">4 Guests (₹1,200)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-espresso">Reserve Tasting Seats</button>
+          </form>
+
+          <div id="bookingConfirm" class="hidden" style="padding:12px;border-radius:12px;background:#ecfdf5;border:1px solid #6ee7b7;font-size:0.84rem"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>RoastCraft Roastery</strong> — Built with WordPress, WooCommerce, Elementor, PHP, HTML5, CSS3 &amp; Three.js by Avinash Sahani.
+    </footer>
+
+    <!-- WooCommerce Slide-over Cart Drawer -->
+    <div id="cartDrawerBackdrop" class="drawer-backdrop hidden">
+      <aside class="drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;font-family:var(--font-display)">Your Roastery Bag</h3>
+          <button type="button" id="closeCartBtn" class="btn btn-outline" style="padding:6px 12px">Close</button>
+        </div>
+
+        <div id="cartItemsHost" style="display:flex;flex-direction:column;gap:10px;flex:1"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;gap:6px">
+            <input id="couponInput" class="input" placeholder="Coupon (try FIRSTBREW)" />
+            <button type="button" id="applyCouponBtn" class="btn btn-outline" style="border-radius:11px">Apply</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem">
+            <span>Total</span>
+            <span id="cartTotalVal">₹0</span>
+          </div>
+          <button type="button" id="placeOrderBtn" class="btn btn-copper">Complete WooCommerce Demo Order</button>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

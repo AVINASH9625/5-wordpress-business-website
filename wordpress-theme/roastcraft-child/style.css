@@ -1,0 +1,48 @@
+/*
+Theme Name: RoastCraft Child
+Theme URI: https://github.com/avinashsahani
+Description: Custom WordPress, WooCommerce & Elementor child theme for RoastCraft Specialty Coffee & Roastery featuring a Three.js 3D hero showcase.
+Author: Avinash Sahani
+Template: hello-elementor
+Version: 1.0.0
+Text Domain: roastcraft-child
+*/
+
+:root {
+  --rc-cream: #faf6f0;
+  --rc-espresso: #2a1a12;
+  --rc-copper: #c87941;
+  --rc-olive: #3f6212;
+}
+
+body {
+  background-color: var(--rc-cream);
+  color: var(--rc-espresso);
+}
+
+.woocommerce ul.products li.product {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid rgba(42, 26, 18, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -12px rgba(42, 26, 18, 0.18);
+}
+
+.woocommerce #respond input#submit.alt,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt {
+  background-color: var(--rc-espresso);
+  color: var(--rc-cream);
+  border-radius: 10px;
+}
+
+.woocommerce #respond input#submit.alt:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover {
+  background-color: var(--rc-copper);
+}
